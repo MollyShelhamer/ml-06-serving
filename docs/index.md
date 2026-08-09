@@ -30,68 +30,61 @@ to get the example projects running on your machine.
 
 ## Phase 4. Technical Modification
 
-Describe your small technical modification to the example project.
-
-Include:
-
-- What you changed
-- Why you chose that change
-- How you verified that it worked
-- What result, output, chart, metric, or behavior confirmed the change
-
-Compared with the example project,
-explain what is different and why the change matters.
-
-Was it easy, or surprisingly challenging and why do you think so?
+- Updated the local request example in the README from a curl command to
+  a PowerShell-friendly Invoke-RestMethod example.
+- This made the POST request more reliable in PowerShell and avoided
+  shell-specific quoting issues.
+- Verified the change by sending a successful request to the local API and
+  receiving a JSON prediction response.
+- Result: the service responded correctly without the earlier request-formatting
+  problem.
 
 ## Phase 5. Custom Project
 
-Describe your custom project and how you made your modeling decisions.
-
-Be specific about what changed from the example project.
+- Built a small custom API enhancement around the existing penguin model.
+- Added a health check endpoint to the FastAPI service so the app could report
+  whether it was ready and the model was loaded.
+- Expanded the prediction response with confidence, probability details, and
+  an input summary.
+- Verified the change by importing the app successfully and sending local
+  requests to the new endpoints.
+- Result: the service now provides both prediction output and lightweight
+  operational feedback.
 
 ### Basis and Data
 
-Describe the dataset, input, or example you started with.
-
-Include:
-
-- The original example dataset or input
-- The data source
-- Why you chose it, kept it, or changed it
-- Any important limitations or assumptions
+- Started from the penguin example dataset used in the project.
+- Kept the same four measurement features as the original example.
+- Chose this dataset because it is simple, interpretable, and already aligned
+  with the model-serving workflow.
+- A limitation is that the example remains a small classroom-style dataset,
+  not a production-scale application.
 
 ### Example Model and Serving Approach
 
-Describe the model being served and how it is deployed.
-
-Include:
-
-- What the model predicts and what inputs it expects
-- How the model was trained and saved
-- How the API receives a request and returns a prediction
-- Where the model is deployed (local, Render, Hugging Face, or other)
+- The model predicts penguin species from bill length, bill depth,
+  flipper length, and body mass.
+- The model is trained and saved as a joblib artifact, then loaded by the
+  FastAPI service at startup.
+- The API receives JSON input at the /predict endpoint and returns the
+  predicted species in a JSON response.
+- The service is deployed locally for this project.
 
 ### Custom Application
 
-Describe your custom dataset, model, or API changes.
-
-Include:
-
-- What you changed from the example (dataset, model, endpoint, or inputs)
-- Why you made those changes
-- How you verified that your custom model or API works correctly
+- Changed the example API by adding a /health endpoint and richer prediction
+  output.
+- These changes make the service easier to test, inspect, and demonstrate.
+- Verified the update by successfully calling the new endpoints and confirming
+  that the app still imported cleanly.
 
 ### Summary
 
-Summarize your custom project.
+- Implemented a more informative local API for the penguin classifier.
+- Learned how to make the serving layer more robust and easier to verify.
+- Strengthened skills in API design, local testing, and lightweight service
+  improvements.
+- These techniques can be reused for other machine learning services such as
+  churn prediction or recommendation systems.
 
-Include:
-
-- How you implemented your custom model or API
-- What results you got
-- What you learned
-- How well you exercised the skills covered in this project
-- What kinds of real problems you could apply these skills to in the future
-
-Display at least one image or screenshot showing your work.
+![Local API response example](./images/phase4-5-demo.png)
