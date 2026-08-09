@@ -320,9 +320,8 @@ The `curl` command means "check url".
 ```shell
 # Task 3. Send a request to the server
 
-curl -X POST http://127.0.0.1:8000/predict `
-     -H "Content-Type: application/json" `
-     -d '{"bill_length_mm": 39.1, "bill_depth_mm": 18.7, "flipper_length_mm": 181, "body_mass_g": 3750}'
+$body = '{"bill_length_mm": 39.1, "bill_depth_mm": 18.7, "flipper_length_mm": 181, "body_mass_g": 3750}'
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/predict -ContentType 'application/json' -Body $body
 ```
 
 ### macOS / Linux
@@ -330,9 +329,8 @@ curl -X POST http://127.0.0.1:8000/predict `
 ```shell
 # Task 3. Send a request to the server
 
-curl -X POST http://127.0.0.1:8000/predict \
-     -H "Content-Type: application/json" \
-     -d '{"bill_length_mm": 39.1, "bill_depth_mm": 18.7, "flipper_length_mm": 181, "body_mass_g": 3750}'
+$body = '{"bill_length_mm": 39.1, "bill_depth_mm": 18.7, "flipper_length_mm": 181, "body_mass_g": 3750}'
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/predict -ContentType 'application/json' -Body $body
 ```
 
 Should return the predicted result as JSON data:
