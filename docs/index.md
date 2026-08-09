@@ -87,4 +87,4 @@ to get the example projects running on your machine.
 - These techniques can be reused for other machine learning services such as
   churn prediction or recommendation systems.
 
-![Local API response example](./images/phase4-5-demo.png)
+![alt text](image.png)
