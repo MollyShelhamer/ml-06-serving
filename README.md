@@ -233,7 +233,7 @@ Run:
 
 ```shell
 # Task 2. Start the example server
-uv run fastapi dev src/mlstudio/serve_case.py
+uv run fastapi dev src/mlstudio/serve_shelhamer.py
 ```
 
 Keep this terminal open.
